@@ -1,0 +1,43 @@
+------ TICKET CHANNELS -----
+- Name: "Ticket-#", # = ticket number ID
+- description: "(Author)'s ticket, ID: #"
+
+- Commands:
+	- !close (Removes permission for author to see channel, sends embed with 3 buttons, delete, save transcript and open)
+	- !claim (moves to seperate channel)
+	- !rename (renames channel)
+                                                                                                                                                        Channel ID - Ticket ID
+Tickets are stored in a seperate folder called "tickets", with one json file per ticket with the name of the Channel ID and then the ticket ID (Example: "481278571-19.json")
+Ticket json stores the following:
+- Author
+- Ticket ID
+- Channel ID
+- Claimed (If claimed, the user ID of the staff who claimed, if not, then return null)
+
+AI recommended JSON Structure:
+{
+    "ticketId": 19,
+    "channelId": "481278571",
+    "guildId": "123456789",
+    "authorId": "987654321",
+    "claimedBy": null,
+    "status": "open",
+    "reason": "I want to appeal my ban",
+    "createdAt": "2026-08-06T12:00:00.000Z",
+    "closedAt": null,
+    "closedBy": null
+}
+
+----- TRANSCRIPT SYSTEM -----
+Runs for loop through every message in the ticket when ticket closes, stores in transcript .json file with the name of the ticket ID (example: "12.json"):
+- When transcript button is pressed, parse json data to .txt file, send transcript in transcripts channel with important information.
+----- OPENING SYSTEM -----
+- Embed in #support channel
+	- Open ticket button
+		- Opens Modal
+		- Creates ticket channel after Modal is completed
+
+- Modal Design:
+
+Reason for opening ticket
+- example: I want to appeal my ban

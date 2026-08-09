@@ -1,0 +1,13 @@
+----- ticket closing -----
+
+
+
+
+-------------------------------------------
+----- Additions -----
+- Add Ticket logging
+- Add transcript channel with channel information
+	- Forum channel (Semi complete)
+
+- Add !claim system
+----- Changes -----
